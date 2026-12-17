@@ -6,9 +6,10 @@
 
 <p align="center"><b>Understand your health records, without giving them away.</b></p>
 
-<p align="center">Status: early design. Nothing here is ready for real patients yet.</p>
-
 ---
+
+> [!WARNING]
+> **Still early in development.** Aradhya Health is not ready for real patients or production use yet.
 
 Aradhya Health is a health companion built around Aradhya. She reads your lab reports and medical letters, explains them in plain words, keeps track of your results over time, and helps you decide when to see a doctor.
 
