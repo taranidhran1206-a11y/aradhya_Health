@@ -50,6 +50,44 @@ The patient and all the results shown are made up.
 4. The answer comes back to your phone, which is the only place your personal details are joined back to it.
 5. Your records are stored on the phone, encrypted. They're shared with a doctor only when you choose to.
 
+## The code
+
+- **[Frontend](frontend/)**: the phone app, built with Expo (React Native), TypeScript and Expo Router.
+- **[Backend](backend/)**: the API, built with Python and FastAPI.
+
+What works so far: you paste the text of a lab report into the app. It finds your name, MyKad, phone number, address and lab reference number on the phone, shows you the list, and lets you keep any of them. Then it sends only the de-identified text to the backend. The backend checks each result against the healthy range printed on the report and sends back plain-words results and questions for your doctor. If the text still looks like it identifies someone, the backend refuses it.
+
+The language model isn't connected yet. For now, results are explained with simple range checks. Photos, PDFs and saving records on the phone come next.
+
+### Run it locally
+
+You need [uv](https://docs.astral.sh/uv/) and Node.js 22.18 or newer. Use two terminals.
+
+```sh
+# 1. Backend, on http://localhost:8000 (API docs at /docs)
+cd backend
+uv sync
+uv run uvicorn app.main:app --reload
+```
+
+```sh
+# 2. App
+cd frontend
+npm install
+npm run web        # in the browser; or `npm start` and scan the QR code with Expo Go
+```
+
+To use a phone or an Android emulator, copy `frontend/.env.example` to `frontend/.env` and set `EXPO_PUBLIC_API_URL` to an address the device can reach.
+
+### Checks
+
+```sh
+cd backend  && uv run pytest && uv run ruff check .
+cd frontend && npm test && npm run typecheck && npm run lint
+```
+
+CI runs all of these on every push.
+
 ## Not a doctor
 
 Aradhya Health explains health information. It doesn't diagnose or treat anyone, and it doesn't replace a doctor. In Malaysia, software meant to diagnose is regulated as a medical device under the Medical Device Act 2012 (Act 737). So any diagnosing feature would first need clinical testing and registration with the Medical Device Authority.
@@ -59,6 +97,7 @@ Aradhya Health explains health information. It doesn't diagnose or treat anyone,
 ## Roadmap
 
 - [x] App concept and screens
+- [x] App and backend foundations: paste a report, remove personal details on the phone, check results against the report's own ranges
 - [ ] De-identifier for Malaysian reports (MyKad, phone and address formats), tested on sample reports
 - [ ] Report reader: photo or PDF to text, on the phone
 - [ ] Plain-words explanations against reference ranges
