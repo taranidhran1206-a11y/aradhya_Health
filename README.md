@@ -52,10 +52,8 @@ The patient and all the results shown are made up.
 
 ## The code
 
-```
-frontend/   the phone app: Expo (React Native) with TypeScript and Expo Router
-backend/    the API: Python, FastAPI
-```
+- **[Frontend](frontend/)**: the phone app, built with Expo (React Native), TypeScript and Expo Router.
+- **[Backend](backend/)**: the API, built with Python and FastAPI.
 
 What works so far: you paste the text of a lab report into the app. It finds your name, MyKad, phone number, address and lab reference number on the phone, shows you the list, and lets you keep any of them. Then it sends only the de-identified text to the backend. The backend checks each result against the healthy range printed on the report and sends back plain-words results and questions for your doctor. If the text still looks like it identifies someone, the backend refuses it.
 
